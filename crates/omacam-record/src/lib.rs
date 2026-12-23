@@ -91,8 +91,6 @@ impl Codec {
 
     fn needed(self) -> &'static [&'static str] {
         match self {
-            // x264enc gives mp4mux the avc stream format itself: no parser,
-            // so no gst-plugins-bad.
             Codec::V4l2H264 => &[
                 "capssetter",
                 "v4l2h264enc",
@@ -102,6 +100,8 @@ impl Codec {
                 "videoflip",
                 "taginject",
             ],
+            // x264enc gives mp4mux the avc stream format itself: no parser,
+            // so no gst-plugins-bad.
             Codec::X264 => &["x264enc", "mp4mux", "videocrop", "videoflip", "taginject"],
             Codec::OpenH264 => &[
                 "openh264enc",

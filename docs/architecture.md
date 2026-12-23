@@ -215,7 +215,7 @@ Two paths, `--display`:
 - **Hardware encoder where the kernel has one.** On 2026-10-14 the gs201's
   video codec block (MFC) had no driver in our kernel, so encoding was on
   the CPU: two Cortex-X1, two A78 and four A55 cores. The Pixel 7's MFC now
-  has one (linux-omarchy-mobile #250 and #256): `v4l2h264enc` exists there,
+  has one (omamobile/linux-omamobile #250 and #256): `v4l2h264enc` exists there,
   and omacam prefers it (`Codec::V4l2H264`), with x264 as the fallback if it
   fails to start. GStreamer registers `v4l2h264enc` only when an encoder
   node exists, so phones without one keep x264.
